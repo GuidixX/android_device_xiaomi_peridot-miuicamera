@@ -10,6 +10,11 @@ allow platform_app_36 vendor_camera_data_file:file { getattr open read };
 
 allow platform_app_36 app_data_file:file execute;
 
+# Read pressure stall information for camera workload monitoring.
+allow platform_app_36 proc_pressure_cpu:file { getattr open read };
+allow platform_app_36 proc_pressure_io:file { getattr open read };
+allow platform_app_36 proc_pressure_mem:file { getattr open read };
+
 # Properties
 get_prop(platform_app_36, vendor_audio_prop)
 get_prop(platform_app_36, vendor_camera_p3enable_prop)
